@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>유럽 선호 K-POP 목록</title>
+  <!-- 1. 초기화 -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+    }
+    a {
+      text-decoration: none;
+    }
+    li {
+      list-style: none;
+    }
+  </style>
+
+  <!-- 기본 클래스 -->
+  <style>
+    .pull-left {
+      float: left;
+    }
+    .pull-right {
+      float: right;
+    }
+  </style>
+
+  <!-- 2. 페이지 구성 -->
+  <style>
+    body {
+      width: 960px;
+      margin: 0 auto;
+      background: #E6E6E6;
+    }
+    #page-wrapper {
+      background: white;
+      margin: 40px 0;
+      padding: 10px 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+    }
+  </style>
+  <!-- 3. 헤더 구성 -->
+  <style>
+    #main-header {
+      padding: 40px 50px;
+    }
+    .master-title {
+      font-size: 30px;
+      color: #181818;
+    }
+    .master-description {
+      font-size: 15px;
+      font-weight: 500;
+      color: #383838;
+    }
+  </style>
+
+  <!-- 4. 내비게이션 및 풀다운 메뉴 구성 -->
+  <style>
+    #main-navigation {
+      border-top: 1px solid #C8C8C8;
+      border-bottom: 1px solid #C8C8C8;
+      margin-bottom: 20px;
+      height: 40px;
+    }
+    .outer-menu-item {
+      float: left;
+      position: relative;
+    }
+    .outer-menu-item:hover {
+      background: black;
+      color: white;
+    }
+    .menu-title {
+      display: block;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      padding: 5px 20px;
+      cursor: pointer;
+    }
+    .inner-menu {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 150px;
+      background: white;
+      box-shadow: 0 2px 6px rgba(5, 5, 5, 0.9);
+      z-index: 1000;
+    }
+    .inner-menu-item > a {
+      display: block;
+      padding: 5px 10px;
+      color: black;
+      font-size: 13px;
+    }
+    .inner-menu-item > a:hover {
+      background: black;
+      color: white;
+    }
+  </style>
+    <!-- 5. 검색 및 필터 양식 -->
+  <style>
+    .search-bar {
+      height: 26px;
+      padding: 7px;
+    }
+    .input-search {
+      display: block;
+      float: left;
+      background-color: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      border-radius: 15px;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+      width: 170px;
+      height: 24px;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #555555;
+    }
+    .input-search:focus {
+      border-color: rgba(82, 168, 236, 0.8);
+      outline: 0;
+    }
+  </style>
+<!-- 6. 본문 및 사이드바 구성 -->
+  <style>
+    #content {
+      overflow: hidden;
+    }
+    #main-section {
+      float: left;
+      width: 710px;
+      padding: 0 10px 20px 10px;
+    }
+    #main-aside {
+      float: right;
+      width: 200px;
+    }
+    .filter-row {
+      margin-bottom: 14px;
+    }
+    .filter-row select {
+      padding: 5px 8px;
+      font-size: 13px;
+    }
+    .kpop-item {
+      border-bottom: 1px solid #C8C8C8;
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .kpop-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpop-meta {
+      font-size: 13px;
+      color: #555555;
+    }
+    .vote-btn {
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .status-box {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #222222;
+    }
+    .error-text {
+      color: #C00000;
+    }
+    .post-area {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #C8C8C8;
+    }
+    .post-area h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+    .post-area input {
+      padding: 5px 8px;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+    .post-area button {
+      padding: 5px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #commentList {
+      margin-top: 10px;
+    }
+    #commentList li {
+      padding: 6px 8px;
+      border-bottom: 1px dotted #CCCCCC;
+      font-size: 13px;
+    }
+    .aside-list {
+      padding: 10px 0 30px 0;
+    }
+    .aside-list > h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .aside-list li a {
+      margin-left: 8px;
+      font-size: 13px;
+      color: #6C6C6C;
+    }
+  </style>
+
+  <!-- 교재 풀다운 메뉴 및 과제 요구 jQuery(.on()) 이벤트 -->
+  <script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+  $(document).ready(function () {
+      // 교재 종합 예제 3 기반 상단 드롭다운 메뉴
+      $('.outer-menu-item').hover(function () {
+        $(this).find('.inner-menu').show();
+      }, function () {
+        $(this).find('.inner-menu').hide();
+      });
+
+      // 검색어와 선호 분류 조건을 동시에 검사해 목록을 표시하는 함수
+      function updateGroupList() {
+        const keyword = $('#groupSearchInput').val().trim().toLowerCase();
+        const selectedCategory = $('#categorySelect').val();
+        let shownCount = 0;
+
+        $('#kpopList .kpop-item').each(function () {
+          const groupName = String($(this).data('group')).toLowerCase();
+          const category = String($(this).data('category'));
+          const matchName = keyword === '' || groupName.indexOf(keyword) !== -1;
+          const matchCategory = selectedCategory === 'all' || category === selectedCategory;
+
+          if (matchName && matchCategory) {
+            $(this).show();
+            shownCount += 1;
+          } else {
+            $(this).hide();
+          }
+        });
+
+        // 선택자: #statusMessage / 변화: 표시된 그룹 수 또는 검색 결과 없음 안내 텍스트 변경
+        if (shownCount === 0) {
+          $('#statusMessage')
+            .addClass('error-text')
+            .text('일치하는 K-POP 그룹이 없습니다. 검색어나 분류를 다시 확인해 주세요.');
+        } else {
+          $('#statusMessage')
+            .removeClass('error-text')
+            .text('현재 표시된 그룹 수: ' + shownCount + '팀');
+        }
+      }
+
+      // [이벤트 1: input] 그룹명 입력 시 실시간 검색
+      // 선택자: #groupSearchInput / 변화: 입력값에 맞춰 #kpopList 항목 표시/숨김 및 안내 문구 갱신
+      $('#groupSearchInput').on('input', function () {
+        updateGroupList();
+      });
+
+      // [이벤트 2: change] 선호 분류 선택 시 목록 분류
+      // 선택자: #categorySelect / 변화: 선택한 분류에 맞는 그룹만 화면에 남기고 개수 표시 갱신
+      $('#categorySelect').on('change', function () {
+        updateGroupList();
+      });
+
+      // 상단 드롭다운 분류 메뉴 클릭 시 셀렉트 박스와 연동
+      $('.menu-category-link').on('click', function (e) {
+        e.preventDefault();
+        const targetCategory = $(this).data('category');
+        $('#categorySelect').val(targetCategory);
+        updateGroupList();
+      });
+
+      // [이벤트 3: click] 응원 버튼 클릭 시 응원 수 변경
+      // 선택자: .vote-btn / 변화: 클릭한 그룹의 .vote-count 숫자를 1 증가시키고 상태 메시지 출력
+      $('#kpopList').on('click', '.vote-btn', function () {
+        const $countSpan = $(this).find('.vote-count');
+        const nextVote = (parseInt($countSpan.text(), 10) || 0) + 1;
+        $countSpan.text(nextVote);
+        $('#statusMessage')
+          .removeClass('error-text')
+          .text('응원 수가 ' + nextVote + '표로 변경되었습니다.');
+      });
+
+      // [글 등록: click] 빈 값 및 잘못된 입력 확인 후 입력한 글을 텍스트로 표시
+      // 선택자: #addCommentBtn / 변화: 검증 실패 시 #commentStatus에 경고 텍스트, 성공 시 #commentList에 새 항목 추가
+      $('#addCommentBtn').on('click', function () {
+        const groupInput = $('#commentGroupInput').val().trim();
+        const reasonInput = $('#commentReasonInput').val().trim();
+
+        if (groupInput === '' || reasonInput === '') {
+          $('#commentStatus')
+            .addClass('error-text')
+            .text('그룹명과 추천 이유를 모두 입력해 주세요.');
+          return;
+        }
+
+        if (groupInput.length < 2 || /^\d+$/.test(groupInput)) {
+          $('#commentStatus')
+            .addClass('error-text')
+            .text('그룹명은 2자 이상의 문자로 정확히 입력해 주세요.');
+          return;
+        }
+
+        const $newItem = $('<li></li>');
+        $newItem.text(groupInput + ' — ' + reasonInput);
+        $('#commentList').prepend($newItem);
+
+        $('#commentGroupInput').val('');
+        $('#commentReasonInput').val('');
+        $('#commentStatus')
+          .removeClass('error-text')
+          .text('추천글이 등록되었습니다.');
+      });
+    });
+  </script>
+</head>
+<body>
+  <div id="page-wrapper">
+    <header id="main-header">
+      <hgroup>
+        <h1 class="master-title">유럽 선호 K-POP 목록</h1>
+        <h2 class="master-description">유럽 현지 팬 반응과 투어·스트리밍 기준으로 정리한 그룹 목록</h2>
+      </hgroup>
+    </header>
+
+    <nav id="main-navigation">
+      <div class="pull-left">
+        <ul class="outer-menu">
+          <li class="outer-menu-item">
+            <span class="menu-title">선호 분류</span>
+            <ul class="inner-menu">
+              <li class="inner-menu-item"><a href="#" class="menu-category-link" data-category="all">전체 보기</a></li>
+              <li class="inner-menu-item"><a href="#" class="menu-category-link" data-category="투어강세">유럽 투어 강세</a></li>
+              <li class="inner-menu-item"><a href="#" class="menu-category-link" data-category="스트리밍강세">스트리밍 강세</a></li>
+            </ul>
+          </li>
+          <li class="outer-menu-item">
+            <span class="menu-title">커뮤니티</span>
+            <ul class="inner-menu">
+              <li class="inner-menu-item"><a href="#comment-section">추천글 남기기</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="pull-right">
+        <div class="search-bar">
+          <input type="text" id="groupSearchInput" class="input-search" placeholder="그룹명 검색" />
+        </div>
+      </div>
+    </nav>
+    <div id="content">
+      <section id="main-section">
+        <div class="filter-row">
+          <label for="categorySelect">분류 선택: </label>
+          <select id="categorySelect">
+            <option value="all">전체</option>
+            <option value="투어강세">투어강세</option>
+            <option value="스트리밍강세">스트리밍강세</option>
+          </select>
+        </div>
+
+        <ul id="kpopList">
+          <li class="kpop-item" data-group="Stray Kids" data-category="투어강세">
+            <div class="pull-left">
+              <div class="kpop-title">Stray Kids</div>
+              <div class="kpop-meta">분류: 투어강세 | 유럽 아레나·스타디움 공연 수요 높음</div>
+            </div>
+            <div class="pull-right">
+              <button type="button" class="vote-btn">응원 <span class="vote-count">0</span></button>
+            </div>
+          </li>
+          <li class="kpop-item" data-group="ATEEZ" data-category="투어강세">
+            <div class="pull-left">
+              <div class="kpop-title">ATEEZ</div>
+              <div class="kpop-meta">분류: 투어강세 | 유럽 투어 및 퍼포먼스 팬덤 탄탄</div>
+            </div>
+            <div class="pull-right">
+              <button type="button" class="vote-btn">응원 <span class="vote-count">0</span></button>
+            </div>
+          </li>
+          <li class="kpop-item" data-group="LE SSERAFIM" data-category="스트리밍강세">
+            <div class="pull-left">
+              <div class="kpop-title">LE SSERAFIM</div>
+              <div class="kpop-meta">분류: 스트리밍강세 | 유럽 음악 차트 및 플레이리스트 반응 활발</div>
+            </div>
+            <div class="pull-right">
+              <button type="button" class="vote-btn">응원 <span class="vote-count">0</span></button>
+              </div>
+          </li>
+          <li class="kpop-item" data-group="BLACKPINK" data-category="스트리밍강세">
+            <div class="pull-left">
+              <div class="kpop-title">BLACKPINK</div>
+              <div class="kpop-meta">분류: 스트리밍강세 | 유럽 전역 스트리밍·페스티벌 인지도 높음</div>
+            </div>
+            <div class="pull-right">
+              <button type="button" class="vote-btn">응원 <span class="vote-count">0</span></button>
+            </div>
+          </li>
+        </ul>
+
+        <p id="statusMessage" class="status-box">현재 표시된 그룹 수: 4팀</p>
+
+        <div id="comment-section" class="post-area">
+          <h3>추천 그룹 글 등록</h3>
+          <input type="text" id="commentGroupInput" placeholder="그룹명(2자 이상)" />
+          <input type="text" id="commentReasonInput" placeholder="추천 이유 입력" />
+          <button type="button" id="addCommentBtn">글 등록</button>
+          <p id="commentStatus" class="status-box"></p>
+          <ul id="commentList"></ul>
+        </div>
+      </section>
+
+      <aside id="main-aside">
+        <div class="aside-list">
+          <h3>선호 기준</h3>
+          <ul>
+            <li><a href="#" class="menu-category-link" data-category="투어강세">투어강세</a></li>
+            <li><a href="#" class="menu-category-link" data-category="스트리밍강세">스트리밍강세</a></li>
+          </ul>
+        </div>
+        <div class="aside-list">
+          <h3>확인 방법</h3>
+          <ul>
+            <li><a href="#groupSearchInput">검색창 입력 테스트</a></li>
+            <li><a href="#categorySelect">분류 변경 테스트</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
